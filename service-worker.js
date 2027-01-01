@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'akbar-money-shell-v1.2.0';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icons/icon.svg', './css/app.css', './icons/icon-192.png', './icons/icon-512.png', './fonts/plus-jakarta-sans-latin-400-normal.woff2', './fonts/plus-jakarta-sans-latin-500-normal.woff2', './fonts/plus-jakarta-sans-latin-600-normal.woff2', './fonts/plus-jakarta-sans-latin-700-normal.woff2', './fonts/plus-jakarta-sans-latin-800-normal.woff2'];
+const CACHE_VERSION = 'akbar-money-shell-v1.3.0';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './app.css', './icon-192.png', './icon-512.png', './plus-jakarta-sans-latin-400-normal.woff2', './plus-jakarta-sans-latin-500-normal.woff2', './plus-jakarta-sans-latin-600-normal.woff2', './plus-jakarta-sans-latin-700-normal.woff2', './plus-jakarta-sans-latin-800-normal.woff2'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
