@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'akbar-money-shell-v1.4.0';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './plus-jakarta-sans-latin-400-normal.woff2', './plus-jakarta-sans-latin-500-normal.woff2', './plus-jakarta-sans-latin-600-normal.woff2', './plus-jakarta-sans-latin-700-normal.woff2', './plus-jakarta-sans-latin-800-normal.woff2'];
+const CACHE_VERSION = 'akbar-money-shell-v1.5.0';
+const CORE_ASSETS = ['./', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './plus-jakarta-sans-latin-400-normal.woff2', './plus-jakarta-sans-latin-500-normal.woff2', './plus-jakarta-sans-latin-600-normal.woff2', './plus-jakarta-sans-latin-700-normal.woff2', './plus-jakarta-sans-latin-800-normal.woff2'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -21,6 +21,18 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // Buka halaman: selalu pakai './' (hindari pengalihan /index.html di Cloudflare)
+  if (request.mode === 'navigate' && url.origin === self.location.origin) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      try {
+        const response = await fetch('./', { cache: 'no-cache' });
+        if (response.ok) { await cache.put('./', response.clone()); return response; }
+      } catch (_) {}
+      return cache.match('./');
+    })());
+    return;
+  }
   if (url.origin === self.location.origin) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_VERSION);
@@ -31,7 +43,6 @@ self.addEventListener('fetch', event => {
         if (response && response.ok) cache.put(request, response.clone());
         return response;
       } catch (error) {
-        if (request.mode === 'navigate') return cache.match('./index.html');
         throw error;
       }
     })());
