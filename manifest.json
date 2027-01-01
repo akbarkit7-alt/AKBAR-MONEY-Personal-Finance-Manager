@@ -4,7 +4,7 @@
   "short_name": "AKBAR MONEY",
   "description": "Aplikasi pengelola keuangan pribadi dari AKBAR DIGITAL SOLUTION.",
   "lang": "id-ID",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
